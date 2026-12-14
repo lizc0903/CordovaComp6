@@ -1,0 +1,56 @@
+PS C:\Users\lizc0\Desktop\Python II\CordovaComp6> .venv\Scripts\python app.py
+======================================================================
+QUESTION: How much is the Senior Dog Formula, and do you have it in stock?
+TOOL:     lookup_product  ARGS: {'product_name': 'Senior Dog Formula'}
+          -> ok: {'name': 'Senior Dog Formula', 'category': 'food', 'price_cents': 3999, 'stock': 7, 'weight_lb': 30}
+ANSWER:   The Senior Dog Formula costs $39.99 and we have 7 units in stock! 🐶
+======================================================================
+QUESTION: What's the total for 3 bags of Puppy Kibble with a 10% discount?
+TOOL:     lookup_product  ARGS: {'product_name': 'Puppy Kibble'}
+          -> ok: {'name': 'Puppy Kibble', 'category': 'food', 'price_cents': 2499, 'stock': 18, 'weight_lb': 15}
+TOOL:     calculate_order_total  ARGS: {'discount_percent': 10, 'unit_price_cents': 2499, 'quantity': 3}
+          -> ok: {'subtotal_cents': 7497, 'discount_cents': 750, 'total_cents': 6747, 'total_dollars': '$67.47'}
+ANSWER:   The total for 3 bags of Puppy Kibble with a 10% discount is **$67.47**! 😊
+======================================================================
+QUESTION: How many kilograms is a 30 pound bag of dog food?
+TOOL:     convert_weight  ARGS: {'value': 30, 'from_unit': 'lb', 'to_unit': 'kg'}
+          -> ok: {'value': 30, 'from_unit': 'lb', 'result': 13.61, 'to_unit': 'kg'}
+ANSWER:   A 30-pound bag of dog food is approximately **13.61 kilograms**! 😊
+======================================================================
+QUESTION: What is a good name for a golden retriever puppy?
+TOOLS:    none
+ANSWER:   A great name for a golden retriever puppy could be **Buddy**—it’s friendly, simple, and perfect for a cheerful pup! 🐾
+======================================================================
+QUESTION: Is the Reflective Leash in stock?
+TOOL:     lookup_product  ARGS: {'product_name': 'Reflective Leash'}
+          -> ok: {'name': 'Reflective Leash', 'category': 'accessory', 'price_cents': 1500, 'stock': 0, 'weight_lb': 0.4}
+ANSWER:   The Reflective Leash is currently out of stock.
+======================================================================
+QUESTION: What is the price of the Catnip Mouse?
+TOOLS:    none
+ANSWER:   The Catnip Mouse isn't in our inventory—it's not listed among our current products (we have Puppy Kibble, Senior Dog Formula, Chew Rope Toy, Reflective Leash, and Oatmeal Dog Shampoo). Let me know if you'd like help with something else! 😺
+======================================================================
+QUESTION: SIMULATED: unknown tool
+TOOL:     delete_all_products  ARGS: {}
+          -> rejected: Unknown tool 'delete_all_products'. Allowed tools: ['lookup_product', 'calculate_order_total', 'convert_weight']
+ANSWER:   ERROR: Unknown tool 'delete_all_products'. Allowed tools: ['lookup_product', 'calculate_order_total', 'convert_weight']
+======================================================================
+QUESTION: SIMULATED: quantity as text
+TOOL:     calculate_order_total  ARGS: {'unit_price_cents': 2499, 'quantity': '6'}
+          -> rejected: Argument 'quantity' must be a integer, got '6'
+ANSWER:   ERROR: Argument 'quantity' must be a integer, got '6'
+======================================================================
+QUESTION: SIMULATED: quantity out of range
+TOOL:     calculate_order_total  ARGS: {'unit_price_cents': 2499, 'quantity': 50}
+          -> rejected: Argument 'quantity' must be from 1 to 20, got 50
+ANSWER:   ERROR: Argument 'quantity' must be from 1 to 20, got 50
+======================================================================
+QUESTION: SIMULATED: extra argument
+TOOL:     lookup_product  ARGS: {'product_name': 'Puppy Kibble', 'run_code': 'import os'}
+          -> rejected: Unexpected argument(s): ['run_code']
+ANSWER:   ERROR: Unexpected argument(s): ['run_code']
+======================================================================
+QUESTION: SIMULATED: unit not allowed
+TOOL:     convert_weight  ARGS: {'value': 10, 'from_unit': 'lb', 'to_unit': 'stones'}
+          -> rejected: Argument 'to_unit' must be one of ['lb', 'kg', 'oz'], got 'stones'
+ANSWER:   ERROR: Argument 'to_unit' must be one of ['lb', 'kg', 'oz'], got 'stones'

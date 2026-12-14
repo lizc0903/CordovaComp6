@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Puppy Kibble",
+    "category": "food",
+    "price_cents": 2499,
+    "stock": 18,
+    "weight_lb": 15
+  },
+  {
+    "name": "Senior Dog Formula",
+    "category": "food",
+    "price_cents": 3999,
+    "stock": 7,
+    "weight_lb": 30
+  },
+  {
+    "name": "Chew Rope Toy",
+    "category": "toy",
+    "price_cents": 850,
+    "stock": 42,
+    "weight_lb": 0.5
+  },
+  {
+    "name": "Reflective Leash",
+    "category": "accessory",
+    "price_cents": 1500,
+    "stock": 0,
+    "weight_lb": 0.4
+  },
+  {
+    "name": "Oatmeal Dog Shampoo",
+    "category": "grooming",
+    "price_cents": 1275,
+    "stock": 25,
+    "weight_lb": 1
+  }
+]
